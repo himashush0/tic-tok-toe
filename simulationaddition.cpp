@@ -63,6 +63,7 @@ int main() {
     int position;
 
     do {
+        clear_screen();
         display_board();
         
         // Get player move and validate it.
