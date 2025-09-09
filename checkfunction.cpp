@@ -1,5 +1,4 @@
 // Function to check for a win
-bool check_win(char player) {
     const int win_combinations[8][3] = {
         {0, 1, 2}, {3, 4, 5}, {6, 7, 8}, // Rows
         {0, 3, 6}, {1, 4, 7}, {2, 5, 8}, // Columns
