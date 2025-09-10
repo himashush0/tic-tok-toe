@@ -8,6 +8,18 @@ using namespace std;
 // The game board is a vector of 9 characters.
 vector<char> board(9, ' ');
 
+// Variables for score tracking
+int Score_X = 0;
+int Score_O = 0;
+
+// Function to display scores
+void display_scores() {
+    cout << "Scores:\n";
+    cout << "Player X: " << Score_X << "\n";
+    cout << "Player O: " << Score_O << "\n";
+    cout << "________________________\n";
+}
+
 // Function to display the board.
 void display_board() {
     cout << "\n";
@@ -19,18 +31,24 @@ void display_board() {
     cout << "\n";
 }
 
-// Function to check for a win.
+// Function to check for a win
 bool check_win(char player) {
-    // Check all rows, columns, and diagonals.
-    return ((board[0] == player && board[1] == player && board[2] == player) ||
-            (board[3] == player && board[4] == player && board[5] == player) ||
-            (board[6] == player && board[7] == player && board[8] == player) ||
-            (board[0] == player && board[3] == player && board[6] == player) ||
-            (board[1] == player && board[4] == player && board[7] == player) ||
-            (board[2] == player && board[5] == player && board[8] == player) ||
-            (board[0] == player && board[4] == player && board[8] == player) ||
-            (board[2] == player && board[4] == player && board[6] == player));
+    const int win_combinations[8][3] = {
+        {0, 1, 2}, {3, 4, 5}, {6, 7, 8}, // Rows
+        {0, 3, 6}, {1, 4, 7}, {2, 5, 8}, // Columns
+        {0, 4, 8}, {2, 4, 6}             // Diagonals
+    };
+
+    for (auto& combo : win_combinations) {
+        if (board[combo[0]] == player &&
+            board[combo[1]] == player &&
+            board[combo[2]] == player) {
+            return true;
+        }
+    }
+    return false;
 }
+
 
 // Function to check for a draw.
 bool check_draw() {
@@ -95,3 +113,5 @@ int main() {
     
     return 0;
 }
+
+
