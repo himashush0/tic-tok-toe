@@ -49,14 +49,17 @@ bool check_win(char player) {
 }
 
 
-// Function to check for a draw.
+// Function to check for a draw
 bool check_draw() {
-    for (char space : board) {
-        if (space == ' ') {
-            return false;
-        }
+    for (char cell : board) {
+        if (cell == ' ') return false;
     }
     return true;
+}
+
+// Reset the board
+void reset_board() {
+    board = vector<char>(9, ' ');
 }
 
 // Main game function.
@@ -112,5 +115,6 @@ int main() {
     
     return 0;
 }
+
 
 
