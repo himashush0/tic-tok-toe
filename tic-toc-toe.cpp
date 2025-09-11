@@ -61,29 +61,35 @@ void reset_board() {
     board = vector<char>(9, ' ');
 }
 
-// Main game function.
+// Main function
 int main() {
-    char current_player = 'X';
-    int position;
+    char play_again;
 
     do {
-        display_board();
-        
-        // Get player move and validate it.
-        while (true) {
-            cout << "Player " << current_player << ", enter a position (1-9): ";
-            cin >> position;
+        char current_player = 'X';
+        int position;
+        bool game_over = false;
 
-            if (cin.fail() || position < 1 || position > 9 || board[position - 1] != ' ') {
-                cin.clear();
-                cin.ignore(10000, '\n');
-                cout << "Invalid move. Please try again." << endl;
-            } else {
-                board[position - 1] = current_player;
-                break;
+        reset_board();
+
+        while (!game_over) {
+            display_scores();
+            display_board();
+
+            // Get player move and validate it
+            while (true) {
+                cout << "Player " << current_player << ", enter a position (1-9): ";
+                cin >> position;
+
+                if (cin.fail() || position < 1 || position > 9 || board[position - 1] != ' ') {
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    cout << "Invalid move. Please try again.\n";
+                } else {
+                    board[position - 1] = current_player;
+                    break;
+                }
             }
-        }
-
         // Check for win or draw after the move.
         if (check_win(current_player)) {
             display_board();
@@ -114,6 +120,7 @@ int main() {
     
     return 0;
 }
+
 
 
 
