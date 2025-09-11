@@ -20,28 +20,32 @@ void display_scores() {
     cout << "________________________\n";
 }
 
-// Function to display the board.
+// Function to display the game board
 void display_board() {
     cout << "\n";
-    cout << " " << board[0] << " | " << board[1] << " | " << board[2] << endl;
-    cout << "---+---+---" << endl;
-    cout << " " << board[3] << " | " << board[4] << " | " << board[5] << endl;
-    cout << "---+---+---" << endl;
-    cout << " " << board[6] << " | " << board[7] << " | " << board[8] << endl;
-    cout << "\n";
+    cout << " " << board[0] << " | " << board[1] << " | " << board[2] << "\n";
+    cout << "---+---+---\n";
+    cout << " " << board[3] << " | " << board[4] << " | " << board[5] << "\n";
+    cout << "---+---+---\n";
+    cout << " " << board[6] << " | " << board[7] << " | " << board[8] << "\n\n";
 }
 
-// Function to check for a win.
+// Function to check for a win
 bool check_win(char player) {
-    // Check all rows, columns, and diagonals.
-    return ((board[0] == player && board[1] == player && board[2] == player) ||
-            (board[3] == player && board[4] == player && board[5] == player) ||
-            (board[6] == player && board[7] == player && board[8] == player) ||
-            (board[0] == player && board[3] == player && board[6] == player) ||
-            (board[1] == player && board[4] == player && board[7] == player) ||
-            (board[2] == player && board[5] == player && board[8] == player) ||
-            (board[0] == player && board[4] == player && board[8] == player) ||
-            (board[2] == player && board[4] == player && board[6] == player));
+    const int win_combinations[8][3] = {
+        {0, 1, 2}, {3, 4, 5}, {6, 7, 8}, // Rows
+        {0, 3, 6}, {1, 4, 7}, {2, 5, 8}, // Columns
+        {0, 4, 8}, {2, 4, 6}             // Diagonals
+    };
+
+    for (auto& combo : win_combinations) {
+        if (board[combo[0]] == player &&
+            board[combo[1]] == player &&
+            board[combo[2]] == player) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // Function to check for a draw.
@@ -107,4 +111,5 @@ int main() {
     
     return 0;
 }
+
 
