@@ -8,6 +8,18 @@ using namespace std;
 // The game board is a vector of 9 characters.
 vector<char> board(9, ' ');
 
+// Variables for score tracking
+int Score_X = 0;
+int Score_O = 0;
+
+// Function to display scores
+void display_scores() {
+    cout << "Scores:\n";
+    cout << "Player X: " << Score_X << "\n";
+    cout << "Player O: " << Score_O << "\n";
+    cout << "________________________\n";
+}
+
 // Function to display the board.
 void display_board() {
     cout << "\n";
@@ -95,3 +107,4 @@ int main() {
     
     return 0;
 }
+
