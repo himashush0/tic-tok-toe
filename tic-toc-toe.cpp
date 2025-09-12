@@ -91,36 +91,31 @@ int main() {
                 }
             }
 
-        // Check for win or draw after the move.
-        if (check_win(current_player)) {
-            display_board();
-            cout << "Player " << current_player << " wins! Congratulations!" << endl;
-            break;
-        }
-        if (check_draw()) {
-            display_board();
-            cout << "The game is a draw!" << endl;
-            break;
-        }
+      // Check for win
+            if (check_win(current_player)) {
+                display_board();
+                cout << "Player " << current_player << " wins! Congratulations!\n";
 
-        // Switch players.
-        current_player = (current_player == 'X') ? 'O' : 'X';
-    } while (true);
+                // Update score
+                if (current_player == 'X') {
+                    Score_X++;
+                } else {
+                    Score_O++;
+                }
 
-    char play_again;
-    cout << "Do you want to play again? (y/n): ";
-    cin >> play_again;
-    
-    if (play_again == 'y' || play_again == 'Y') {
-        // Reset the board and restart.
-        board = vector<char>(9, ' ');
-        main(); // Restart the game.
-    } else {
-        cout << "Thanks for playing!" << endl;
-    }
-    
-    return 0;
-}
+                game_over = true;
+            }
+            // Check for draw
+            else if (check_draw()) {
+                display_board();
+                cout << "The game is a draw!\n";
+                game_over = true;
+            }
+            // Switch player
+            else {
+                current_player = (current_player == 'X') ? 'O' : 'X';
+            }
+        }
 
 
 
