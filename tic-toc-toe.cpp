@@ -117,6 +117,20 @@ int main() {
             }
         }
 
+// Ask to play again
+        cout << "Do you want to play again? (y/n): ";
+        cin >> play_again;
+
+    } while (play_again == 'y' || play_again == 'Y');
+
+    // Final output
+    cout << "\nFinal Scores:\n";
+    cout << "Player X: " << Score_X << "\n";
+    cout << "Player O: " << Score_O << "\n";
+    cout << "Thanks for playing!\n";
+
+    return 0;
+}
 
 
 
